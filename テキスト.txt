@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>電験二種 機械</title>
+<link rel="manifest" href="manifest.json">
+</head>
+
+<body>
+<h2 id="title"></h2>
+<p id="question"></p>
+<div id="blanks"></div>
+<button onclick="check()">採点</button>
+<p id="result"></p>
+<p id="explanation"></p>
+
+<script>
+const quiz = [
+{
+title: "テスト問題",
+question: "電機子反作用はどれ？",
+blanks: [
+{choices:["誘導作用","電機子反作用","増磁作用","減磁作用"],answer:1}
+],
+explanation:"電機子電流による磁束への影響を電機子反作用という。"
+}
+];
+
+let current;
+
+function loadQuestion(){
+current = quiz[Math.floor(Math.random()*quiz.length)];
+document.getElementById("title").innerText=current.title;
+document.getElementById("question").innerText=current.question;
+
+const div=document.getElementById("blanks");
+div.innerHTML="";
+
+current.blanks.forEach((b,i)=>{
+const select=document.createElement("select");
+select.id="b"+i;
+
+b.choices.forEach((c,j)=>{
+const opt=document.createElement("option");
+opt.value=j;
+opt.text=c;
+select.appendChild(opt);
+});
+
+div.appendChild(document.createTextNode(`(${i+1}) `));
+div.appendChild(select);
+div.appendChild(document.createElement("br"));
+});
+}
+
+function check(){
+let correct=0;
+current.blanks.forEach((b,i)=>{
+if(Number(document.getElementById("b"+i).value)===b.answer) correct++;
+});
+
+document.getElementById("result").innerText=correct+"問正解";
+document.getElementById("explanation").innerText=current.explanation;
+}
+
+loadQuestion();
+
+if ('serviceWorker' in navigator) {
+navigator.serviceWorker.register('sw.js');
+}
+</script>
+</body>
+</html>
