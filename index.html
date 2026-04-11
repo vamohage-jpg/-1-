@@ -62,13 +62,14 @@ h2 {
 
 let quiz = [];
 let current;
+let lastIndex = -1;
 
 // ===== JSON読み込み =====
-fetch("quiz.json?v=2")
+fetch("quiz.json?v=3")
   .then(res => res.json())
   .then(data => {
     quiz = data;
-    console.log("問題数:", quiz.length); // ←これ追加
+    console.log("問題数:", quiz.length);
     loadQuestion();
   })
   .catch(err => {
@@ -83,7 +84,14 @@ function loadQuestion(){
 
   window.answered = false;
 
-  current = quiz[Math.floor(Math.random() * quiz.length)];
+  let index;
+
+  do {
+    index = Math.floor(Math.random() * quiz.length);
+  } while(index === lastIndex && quiz.length > 1);
+
+  lastIndex = index;
+  current = quiz[index];
 
   document.getElementById("title").innerText = current.title;
   document.getElementById("question").innerText = current.question;
@@ -115,13 +123,19 @@ function checkAnswer(choice){
 
   if(choice === current.correctAnswer){
     result.innerText = "正解！";
+    result.style.color = "red";
   } else {
     result.innerText = "不正解…";
+    result.style.color = "blue";
   }
 
   explanation.innerText = current.explanation;
 
-  // 🔥 これがないと次行かない
+  // ボタン無効化
+  const buttons = document.querySelectorAll(".choice-btn");
+  buttons.forEach(btn => btn.disabled = true);
+
+  // 次の問題へ
   setTimeout(() => {
     loadQuestion();
   }, 1000);
