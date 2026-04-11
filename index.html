@@ -52,7 +52,7 @@ h2 {
 
 <body>
 
-<h2 id="title"></h2>
+<h2 id="title">読み込み中...</h2>
 <p id="question"></p>
 <div id="choices"></div>
 <p id="result"></p>
@@ -60,20 +60,28 @@ h2 {
 
 <script>
 
-// ===== 問題データ =====
 let quiz = [];
+let current;
 
-fetch("quiz.json")
+// ===== JSON読み込み =====
+fetch("quiz.json?v=1")
   .then(res => res.json())
   .then(data => {
     quiz = data;
     loadQuestion();
+  })
+  .catch(err => {
+    document.getElementById("title").innerText = "読み込みエラー";
+    console.error(err);
   });
-
-let current;
 
 // ===== 問題表示 =====
 function loadQuestion(){
+
+  if(quiz.length === 0) return;
+
+  window.answered = false;
+
   current = quiz[Math.floor(Math.random() * quiz.length)];
 
   document.getElementById("title").innerText = current.title;
@@ -98,13 +106,12 @@ function loadQuestion(){
 // ===== 採点 =====
 function checkAnswer(choice){
 
-  // 👉 クリック1回制御
   if(window.answered) return;
   window.answered = true;
 
   const result = document.getElementById("result");
 
-  // 👉 ボタン無効化
+  // ボタン無効化
   const buttons = document.querySelectorAll(".choice-btn");
   buttons.forEach(btn => btn.disabled = true);
 
@@ -118,19 +125,15 @@ function checkAnswer(choice){
 
   document.getElementById("explanation").innerText = current.explanation;
 
-  setTimeout(() => {
-    window.answered = false; // リセット
-    loadQuestion();
-  }, 1500);
+  setTimeout(loadQuestion, 1500);
 }
 
-// 初回
-loadQuestion();
-
-// PWA
+// ===== PWA（開発中はコメント推奨） =====
+/*
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('sw.js');
 }
+*/
 
 </script>
 
