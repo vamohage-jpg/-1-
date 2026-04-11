@@ -117,6 +117,10 @@ function loadQuestion(){
 function checkAnswer(choice){
   const result = document.getElementById("result");
 
+  // 👉 ここ追加（最重要）
+  const buttons = document.querySelectorAll(".choice-btn");
+  buttons.forEach(btn => btn.disabled = true);
+
   if(choice === current.correctAnswer){
     result.innerText = "正解！";
     result.style.color = "red";
@@ -127,7 +131,6 @@ function checkAnswer(choice){
 
   document.getElementById("explanation").innerText = current.explanation;
 
-  // 秒トレ化：自動で次へ
   setTimeout(loadQuestion, 1500);
 }
 
