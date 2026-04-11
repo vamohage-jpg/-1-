@@ -1,0 +1,183 @@
+[
+  {
+    "title": "令和6年 問1(1)",
+    "question": "電機子電流によるギャップ磁束への影響・作用を何というか。",
+    "choices": ["電機子反作用","増磁作用","交差磁化作用","減磁作用"],
+    "correctAnswer": "電機子反作用",
+    "explanation": "電機子電流が界磁磁束に影響を与える現象。"
+  },
+  {
+    "title": "令和6年 問1(2)",
+    "question": "界磁磁束と同じ向きの成分による作用は何か。",
+    "choices": ["増磁作用","減磁作用","交差磁化作用","誘導作用"],
+    "correctAnswer": "増磁作用",
+    "explanation": "同方向の磁束は磁束を強めるため増磁作用。"
+  },
+  {
+    "title": "令和6年 問1(3)",
+    "question": "界磁磁束と直交する成分による作用は何か。",
+    "choices": ["交差磁化作用","増磁作用","減磁作用","無効作用"],
+    "correctAnswer": "交差磁化作用",
+    "explanation": "直交成分は磁束の分布を歪める。"
+  },
+  {
+    "title": "令和6年 問1(4)",
+    "question": "電機子電流が遅れ力率の場合，電機子反作用はどうなるか。",
+    "choices": ["減磁作用","増磁作用","交差磁化作用","変化なし"],
+    "correctAnswer": "減磁作用",
+    "explanation": "遅れ力率では界磁磁束を弱める方向に働く。"
+  },
+  {
+    "title": "令和6年 問1(5)",
+    "question": "遅れ力率で減磁作用の場合，内部誘導起電力はどうなるか。",
+    "choices": ["小さくなる","大きくなる","変わらない","ゼロになる"],
+    "correctAnswer": "小さくなる",
+    "explanation": "磁束が弱まるため起電力も低下する。"
+  },
+  {
+    "title": "令和6年 問2(1)",
+    "question": "近年の電気鉄道で主流のインバータ駆動電動機はどれか。",
+    "choices": ["誘導電動機","直流直巻電動機","同期電動機","分巻電動機"],
+    "correctAnswer": "誘導電動機",
+    "explanation": "インバータ制御と相性がよく誘導電動機が主流。"
+  },
+  {
+    "title": "令和6年 問2(2)",
+    "question": "誘導電動機で回生制動を行うときのすべりはどれか。",
+    "choices": ["s < 0","0 < s < 1","s = 0","s > 1"],
+    "correctAnswer": "s < 0",
+    "explanation": "同期速度より速く回るためすべりは負になる。"
+  },
+  {
+    "title": "令和6年 問2(3)",
+    "question": "直流電動機で摩耗し定期交換が必要な部品はどれか。",
+    "choices": ["ブラシ","コイル","鉄心","軸受"],
+    "correctAnswer": "ブラシ",
+    "explanation": "整流子と接触するブラシが摩耗する。"
+  },
+  {
+    "title": "令和6年 問2(4)",
+    "question": "IGBTの正式名称はどれか。",
+    "choices": [
+      "Insulated Gate Bipolar Transistor",
+      "Integrated Gate Bipolar Transistor",
+      "Insulated Gate Base Transistor",
+      "Integrated Base Transistor"
+    ],
+    "correctAnswer": "Insulated Gate Bipolar Transistor",
+    "explanation": "IGBTは絶縁ゲート型バイポーラトランジスタ。"
+  },
+  {
+    "title": "令和6年 問2(5)",
+    "question": "V/f一定制御で一定に保つものはどれか。",
+    "choices": ["V1/f1","V1×f1","V1+f1","V1−f1"],
+    "correctAnswer": "V1/f1",
+    "explanation": "磁束一定にするため電圧と周波数の比を一定にする。"
+  },
+  [
+  {
+    "title": "令和6年 問3(1)",
+    "question": "油遮断器で生成される水素ガスの特性として，アーク冷却に寄与するのは何か。",
+    "choices": ["高い熱伝導率","高い比誘電率","低い密度","高い電気抵抗"],
+    "correctAnswer": "高い熱伝導率",
+    "explanation": "水素は熱伝導率が高く，アークの冷却に有効。"
+  },
+  {
+    "title": "令和6年 問3(2)",
+    "question": "空気遮断器の欠点として適切なものはどれか。",
+    "choices": ["騒音が大きい","絶縁性能が低い","保守が困難","火災の危険が大きい"],
+    "correctAnswer": "騒音が大きい",
+    "explanation": "圧縮空気を吹き付けるため動作時の騒音が大きい。"
+  },
+  {
+    "title": "令和6年 問3(3)",
+    "question": "ガス遮断器で用いられる消弧媒体はどれか。",
+    "choices": ["SF6ガス","水素","窒素","酸素"],
+    "correctAnswer": "SF6ガス",
+    "explanation": "六フッ化硫黄（SF6）が用いられる。"
+  },
+  {
+    "title": "令和6年 問3(4)",
+    "question": "SF6ガスの特性として正しいものはどれか。",
+    "choices": ["絶縁回復時間が短い","熱伝導率が高い","比重が小さい","電気抵抗が低い"],
+    "correctAnswer": "絶縁回復時間が短い",
+    "explanation": "SF6は絶縁回復が速く遮断性能に優れる。"
+  },
+  {
+    "title": "令和6年 問3(5)",
+    "question": "真空遮断器のアーク消弧に関係する作用はどれか。",
+    "choices": ["拡散作用","圧縮作用","燃焼作用","蒸発作用"],
+    "correctAnswer": "拡散作用",
+    "explanation": "高真空中ではアークが拡散しやすく消弧される。"
+  },
+  {
+    "title": "令和6年 問5(1)",
+    "question": "燃料電池において燃料が酸化される場所はどこか。",
+    "choices": ["負極","正極","電解質","外部回路"],
+    "correctAnswer": "負極",
+    "explanation": "燃料は負極で酸化され電子を放出する。"
+  },
+  {
+    "title": "令和6年 問5(2)",
+    "question": "燃料電池は燃料をどのようにしてエネルギーを取り出す装置か。",
+    "choices": ["酸化","燃焼","蒸発","分解"],
+    "correctAnswer": "酸化",
+    "explanation": "電気化学的な酸化反応で電気エネルギーを得る。"
+  },
+  {
+    "title": "令和6年 問5(3)",
+    "question": "家庭用燃料電池で用いられる低温型はどれか。",
+    "choices": ["PEFC","SOFC","MCFC","PAFC"],
+    "correctAnswer": "PEFC",
+    "explanation": "固体高分子形燃料電池（PEFC）が低温型。"
+  },
+  {
+    "title": "令和6年 問5(4)",
+    "question": "CH4 + 2H2O → ( ) H2 + CO2 の生成物として正しいものはどれか。",
+    "choices": ["4","2","3","1"],
+    "correctAnswer": "4",
+    "explanation": "改質反応で水素は4分子生成される。"
+  },
+  {
+    "title": "令和6年 問5(5)",
+    "question": "総合効率98%，熱回収効率57%のとき，発電効率はどうなるか。",
+    "choices": ["約41%","約57%","約98%","約30%"],
+    "correctAnswer": "約41%",
+    "explanation": "98%−57%=41%より発電効率は約41%。"
+  },
+  {
+    "title": "令和6年 問8(1)",
+    "question": "CdSセルに使用される有害物質はどれか。",
+    "choices": ["カドミウム","鉛","水銀","ヒ素"],
+    "correctAnswer": "カドミウム",
+    "explanation": "Cdはカドミウムであり規制対象。"
+  },
+  {
+    "title": "令和6年 問8(2)",
+    "question": "フォトトランジスタと比較される光センサはどれか。",
+    "choices": ["フォトダイオード","LED","太陽電池","レーザ"],
+    "correctAnswer": "フォトダイオード",
+    "explanation": "光電効果を利用する代表的素子。"
+  },
+  {
+    "title": "令和6年 問8(3)",
+    "question": "フォトダイオードやフォトトランジスタの原理は何か。",
+    "choices": ["光電効果","熱電効果","圧電効果","誘導作用"],
+    "correctAnswer": "光電効果",
+    "explanation": "光により電子が生成され電流が流れる。"
+  },
+  {
+    "title": "令和6年 問8(4)",
+    "question": "発光素子と受光素子を組み合わせたスイッチは何か。",
+    "choices": ["フォトインタラプタ","リミットスイッチ","圧力スイッチ","温度スイッチ"],
+    "correctAnswer": "フォトインタラプタ",
+    "explanation": "光の遮断で物体の有無を検出する。"
+  },
+  {
+    "title": "令和6年 問8(5)",
+    "question": "A相とB相の2相信号を用いるエンコーダは何形か。",
+    "choices": ["インクリメンタル形","アブソリュート形","ステップ形","同期形"],
+    "correctAnswer": "インクリメンタル形",
+    "explanation": "位相差のある2信号で回転を検出する。"
+  }
+]
