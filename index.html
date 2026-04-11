@@ -68,7 +68,7 @@ fetch("quiz.json?v=1")
   .then(res => res.json())
   .then(data => {
     quiz = data;
-    console.log(quiz.length); // ←これ追加
+    console.log("問題数:", quiz.length); // ←これ追加
     loadQuestion();
   })
   .catch(err => {
