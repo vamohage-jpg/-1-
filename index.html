@@ -65,7 +65,7 @@ let current;
 let lastIndex = -1;
 
 // ===== JSON読み込み =====
-fetch("quiz.json?v=3")
+fetch("./quiz.json")
   .then(res => res.json())
   .then(data => {
     quiz = data;
