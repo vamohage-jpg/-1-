@@ -115,13 +115,18 @@ function loadQuestion(){
 
 // ===== 採点 =====
 function checkAnswer(choice){
+
+  // 👉 クリック1回制御
+  if(window.answered) return;
+  window.answered = true;
+
   const result = document.getElementById("result");
 
-  // 👉 ここ追加（最重要）
+  // 👉 ボタン無効化
   const buttons = document.querySelectorAll(".choice-btn");
   buttons.forEach(btn => btn.disabled = true);
 
-  if(choice === current.correctAnswer){
+  if(choice.trim() === current.correctAnswer.trim()){
     result.innerText = "正解！";
     result.style.color = "red";
   } else {
@@ -131,7 +136,10 @@ function checkAnswer(choice){
 
   document.getElementById("explanation").innerText = current.explanation;
 
-  setTimeout(loadQuestion, 1500);
+  setTimeout(() => {
+    window.answered = false; // リセット
+    loadQuestion();
+  }, 1500);
 }
 
 // 初回
