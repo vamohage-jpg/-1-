@@ -111,6 +111,21 @@ function checkAnswer(choice){
   window.answered = true;
 
   const result = document.getElementById("result");
+  const explanation = document.getElementById("explanation");
+
+  if(choice === current.correctAnswer){
+    result.innerText = "正解！";
+  } else {
+    result.innerText = "不正解…";
+  }
+
+  explanation.innerText = current.explanation;
+
+  // 🔥 これがないと次行かない
+  setTimeout(() => {
+    loadQuestion();
+  }, 1000);
+}
 
   // ボタン無効化
   const buttons = document.querySelectorAll(".choice-btn");
