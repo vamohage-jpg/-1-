@@ -61,32 +61,14 @@ h2 {
 <script>
 
 // ===== 問題データ =====
-const quiz = [
-{
-  title: "令和6年 問1",
-  question: "【同期機】\n電機子電流によるギャップ磁束への影響・作用を何というか。",
-  choices: [
-    "電機子反作用",
-    "誘導作用",
-    "弱磁作用",
-    "強磁作用"
-  ],
-  correctAnswer: "電機子反作用",
-  explanation: "電機子電流が界磁磁束に影響を与える現象を電機子反作用という。"
-},
-{
-  title: "令和6年 問2",
-  question: "【電動機】\n回生制動時の誘導電動機のすべりはどれか。",
-  choices: [
-    "s > 1",
-    "0 < s < 1",
-    "s = 0",
-    "s < 0"
-  ],
-  correctAnswer: "s < 0",
-  explanation: "回生制動では同期速度より速く回るため、すべりは負になる。"
-}
-];
+let quiz = [];
+
+fetch("quiz.json")
+  .then(res => res.json())
+  .then(data => {
+    quiz = data;
+    loadQuestion();
+  });
 
 let current;
 
