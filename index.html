@@ -66,6 +66,8 @@ h2 {
 let quiz = [];
 let current;
 let lastIndex = -1;
+let correct = 0;
+let wrong = 0;  
 
 // ===== JSON読み込み =====
 fetch("./quiz.json")
@@ -124,13 +126,17 @@ function checkAnswer(choice){
   const result = document.getElementById("result");
   const explanation = document.getElementById("explanation");
 
-  if(choice === current.correctAnswer){
-    result.innerText = "正解！";
-    result.style.color = "red";
-  } else {
-    result.innerText = "不正解…";
-    result.style.color = "blue";
-  }
+ if(choice === current.correctAnswer){
+  result.innerText = "正解！";
+  result.style.color = "red";
+  correct++;
+  document.getElementById("correctCount").innerText = correct;
+} else {
+  result.innerText = "不正解…";
+  result.style.color = "blue";
+  wrong++;
+  document.getElementById("wrongCount").innerText = wrong;
+}
 
   explanation.innerText = current.explanation;
 
@@ -150,7 +156,9 @@ if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('sw.js');
 }
 */
-
+function endQuiz(){
+  alert("終了！\n正解: " + correct + " / 不正解: " + wrong);
+}
 </script>
 
 </body>
