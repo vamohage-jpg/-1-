@@ -82,11 +82,7 @@ h2 {
 </div>
 
 <script>
-if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.getRegistrations().then(regs => {
-    regs.forEach(reg => reg.unregister());
-  });
-}
+
 let quiz = [];
 let current;
 
@@ -197,6 +193,9 @@ function endQuiz(){
   document.getElementById("quizScreen").style.display = "none";
   document.getElementById("startScreen").style.display = "block";
 }
+if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js');
+  }
 
 </script>
 
